@@ -1,4 +1,3 @@
-
 class Solution {
     private void helper(int[]nums,int index,List<Integer>current,List<List<Integer>>result){
         if(index==nums.length){
@@ -14,8 +13,5 @@ class Solution {
         List<List<Integer>>result=new ArrayList<>();
         helper(nums,0,new ArrayList<>(),result);
         return result;
-
-        
-        
     }
 }

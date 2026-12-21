@@ -1,35 +1,59 @@
 class Solution {
-    public void solve(int col,char[][]board,int n,int[]leftRow,int[]upperDiagonal,int[]lowerDiagonal,List<List<String>>res){
-        if(col==n){
-            List<String>temp=new ArrayList<>();
-            for(int i=0;i<n;i++){
-                temp.add(new String(board[i]));
+    private boolean isSafe(int row,int col,char[][]board,int n){
+        int checkRow=row;
+        int checkCol=col;
+        while(checkRow>=0&&checkCol>=0){
+            if(board[checkRow][checkCol]=='Q'){
+                return false;
             }
-            res.add(temp);
+            checkRow--;
+            checkCol--;
+        }
+        checkRow=row;
+        checkCol=col;
+        while(checkCol>=0){
+            if(board[checkRow][checkCol]=='Q'){
+                return false;
+            }
+            checkCol--;
+            
+        }
+        checkRow=row;
+        checkCol=col;
+        while(checkRow<n&&checkCol>=0){
+            if(board[checkRow][checkCol]=='Q'){
+                return false;
+                
+            }
+            checkRow++;
+            checkCol--;
+        }
+        return true;
+    }
+    private void solve(int col,char[][]board,List<List<String>>ans,int n){
+        if(col==n){
+            List<String>boardCopy=new ArrayList<>();
+            for(char[]rowValue:board){
+                boardCopy.add(new String(rowValue));
+            }
+            ans.add(boardCopy);
             return;
         }
         for(int row=0;row<n;row++){
-            if(leftRow[row]==0&&lowerDiagonal[row+col]==0&&upperDiagonal[n-1+col-row]==0){
+            if(isSafe(row,col,board,n)){
                 board[row][col]='Q';
-                leftRow[row]=1;
-                lowerDiagonal[row+col]=1;
-                upperDiagonal[n-1+col-row]=1;
-                solve(col+1,board,n,leftRow,upperDiagonal,lowerDiagonal,res);
+                solve(col+1,board,ans,n);
                 board[row][col]='.';
-                leftRow[row]=0;
-                lowerDiagonal[row+col]=0;
-                upperDiagonal[n-1+col-row]=0;
             }
         }
     }
-    public List<List<String>>solveNQueens(int n){
-        List<List<String>>res=new ArrayList<>();
+    public List<List<String>> solveNQueens(int n) {
+        List<List<String>>ans=new ArrayList<>();
         char[][]board=new char[n][n];
-        for(char[]row:board) Arrays.fill(row,'.');
-        int[]leftRow=new int[n];
-        int[]lowerDiagonal=new int[2*n-1];
-        int[]upperDiagonal=new int[2*n-1];
-        solve(0,board,n,leftRow,upperDiagonal,lowerDiagonal,res);
-        return res;
+        for(int row=0;row<n;row++){
+            Arrays.fill(board[row],'.');
+        }
+        solve(0,board,ans,n);
+        return ans;
     }
 }

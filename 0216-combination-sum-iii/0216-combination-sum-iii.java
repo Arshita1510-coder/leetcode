@@ -1,25 +1,24 @@
 class Solution {
-    void func(int sum,int last,List<Integer>nums,int k,List<List<Integer>>ans){
-        if(sum==0&&nums.size()==k){
-            ans.add(new ArrayList<>(nums));
+    public void backtrack(int start,int k,int target,List<Integer>current,List<List<Integer>>ans){
+        if(current.size()==k){
+            if(target==0){
+                ans.add(new ArrayList<>(current));
+            }
             return;
         }
-        if(sum<=0||nums.size()>k) return;
-        for(int i=last;i<=9;i++){
-            if(i<=sum){
-                nums.add(i);
-                func(sum-i,i+1,nums,k,ans);
-                nums.remove(nums.size()-1);
-            }else{
+        for(int num=start;num<=9;num++){
+            if(num>target){
                 break;
             }
+            current.add(num);
+            backtrack(num+1,k,target-num,current,ans);
+            current.remove(current.size()-1);
         }
     }
     public List<List<Integer>> combinationSum3(int k, int n) {
         List<List<Integer>>ans=new ArrayList<>();
-        List<Integer>nums=new ArrayList<>();
-        func(n,1,nums,k,ans);
+        List<Integer>current=new ArrayList<>();
+        backtrack(1,k,n,current,ans);
         return ans;
-        
     }
 }

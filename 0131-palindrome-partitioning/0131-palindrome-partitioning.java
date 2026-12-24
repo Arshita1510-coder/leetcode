@@ -1,12 +1,4 @@
 class Solution {
-    public List<List<String>> partition(String s) {
-        List<List<String>>res=new ArrayList<>();
-        List<String>path=new ArrayList<>();
-        func(0,s,path,res);
-        return res;
-
-        
-    }
     void func(int index,String s,List<String>path,List<List<String>>res){
         if(index==s.length()){
             res.add(new ArrayList<>(path));
@@ -27,5 +19,12 @@ class Solution {
             }
         }
         return true;
+    }
+    public List<List<String>> partition(String s) {
+        List<List<String>>res=new ArrayList<>();
+        List<String>path=new ArrayList<>();
+        func(0,s,path,res);
+        return res;
+        
     }
 }

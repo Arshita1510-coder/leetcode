@@ -827,6 +827,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0264-ugly-number-ii](https://github.com/Arshita1510-coder/leetcode/tree/main/0264-ugly-number-ii/) | Medium |
 | [0268-missing-number](https://github.com/Arshita1510-coder/leetcode/tree/master/0268-missing-number) |
 | [0279-perfect-squares](https://github.com/Arshita1510-coder/leetcode/tree/master/0279-perfect-squares) |
+| [0319-bulb-switcher](https://github.com/Arshita1510-coder/leetcode/tree/master/0319-bulb-switcher) |
 | [0368-largest-divisible-subset](https://github.com/Arshita1510-coder/leetcode/tree/main/0368-largest-divisible-subset/) | Medium |
 | [0396-rotate-function](https://github.com/Arshita1510-coder/leetcode/tree/master/0396-rotate-function) |
 | [0453-minimum-moves-to-equal-array-elements](https://github.com/Arshita1510-coder/leetcode/tree/main/0453-minimum-moves-to-equal-array-elements/) | Medium |
@@ -1640,4 +1641,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0051-n-queens](https://github.com/Arshita1510-coder/leetcode/tree/main/0051-n-queens/) | Hard |
+## Brainteaser
+|  |
+| ------- |
+| [0319-bulb-switcher](https://github.com/Arshita1510-coder/leetcode/tree/master/0319-bulb-switcher) |
 <!---LeetCode Topics End-->
